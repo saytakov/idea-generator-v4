@@ -109,3 +109,25 @@ def test_check_setup_adds_missing_columns_before_header():
 def test_setup_doc_warns_about_shared_main_table():
     t = read(REPO / "docs/google-setup.md")
     assert "подтверждения" in t and "своя копия" in t
+
+
+def test_codex_project_main_model():
+    d = tomllib.loads(read(REPO / ".codex/config.toml"))
+    assert d["model"] == "gpt-6.2-sol" and d["model_reasoning_effort"] == "medium"
+
+
+def test_report_step_before_table_write():
+    t = read(GEN / "SKILL.md")
+    assert "references/report.md" in t
+    assert t.index("Отчёт в файл") < t.index("`insert_dimension`")
+    assert "ещё не записаны" in t
+
+
+def test_report_template_sections():
+    t = read(GEN / "references/report.md")
+    for phrase in ["reports/", "🟢", "🟡", "🔴", "## Отклонённые как повторы", "**Проблема.**", "**Решение.**", "**Источники:**"]:
+        assert phrase in t, phrase
+
+
+def test_reports_ignored_by_git():
+    assert "reports/" in read(REPO / ".gitignore").splitlines()

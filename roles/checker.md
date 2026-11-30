@@ -2,6 +2,10 @@
 name: checker
 description: Проверяющий частей генератора идей. Получает одну часть основной таблицы или реестра (до 100 строк) и все черновики, просматривает каждую строку и называет строки, с которыми черновик совпадает по сути. Только читает.
 no_shell: false
+codex_model: gpt-6.2-sol
+codex_effort: medium
+claude_model: sonnet
+claude_effort: medium
 claude_disallowed:
   - mcp__sheets__update_values
   - mcp__sheets__insert_dimension

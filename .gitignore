@@ -5,3 +5,5 @@ __pycache__/
 config/tables.local.yaml
 eval/data/
 eval/runs/
+# Отчёты прогонов остаются на ноутбуке.
+reports/

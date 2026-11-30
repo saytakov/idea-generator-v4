@@ -45,8 +45,11 @@ def _codex_toml(meta: dict, body: str, source: Path) -> bytes:
         "# Сделано tools/sync_agents.py из roles/ — руками не править.",
         f"name = {json.dumps(meta['name'], ensure_ascii=False)}",
         f"description = {json.dumps(meta['description'], ensure_ascii=False)}",
-        f"developer_instructions = '''\n{body}'''",
     ]
+    for source_key, key in (("codex_model", "model"), ("codex_effort", "model_reasoning_effort")):
+        if meta.get(source_key):
+            lines.append(f"{key} = {json.dumps(meta[source_key])}")
+    lines.append(f"developer_instructions = '''\n{body}'''")
     if meta.get("no_shell"):
         lines += ["", "[features]", "shell_tool = false"]
     return ("\n".join(lines) + "\n").encode("utf-8")
@@ -54,6 +57,9 @@ def _codex_toml(meta: dict, body: str, source: Path) -> bytes:
 
 def _claude_md(meta: dict, body: str) -> bytes:
     head = {"name": meta["name"], "description": meta["description"]}
+    for source_key, key in (("claude_model", "model"), ("claude_effort", "effort")):
+        if meta.get(source_key):
+            head[key] = meta[source_key]
     if meta.get("claude_disallowed"):
         head["disallowedTools"] = list(meta["claude_disallowed"])
     dumped = yaml.safe_dump(head, allow_unicode=True, sort_keys=False)

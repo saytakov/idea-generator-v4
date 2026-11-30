@@ -2,6 +2,10 @@
 # Подключение к Google-таблицам — в личном %USERPROFILE%\.codex\config.toml
 # (образец: config/codex-mcp.example.toml), потому что там секрет клиента.
 
+# Модель основного агента. Средний уровень рассуждений: прогон дешевле, чем на xhigh.
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+
 # Свежий поиск в интернете вместо сохранённого индекса: идеям нужны свежие сигналы.
 web_search = "live"
 

@@ -56,3 +56,12 @@ def test_researcher_uses_card_columns():
 def test_assessor_grades():
     b = body("assessor")
     assert all(g in b for g in ["«сильная»", "«средняя»", "«слабая»"])
+
+
+def test_role_models():
+    want = {"researcher": ("gpt-6.2-sol", "medium", "sonnet", "medium"),
+            "checker": ("gpt-6.2-sol", "medium", "sonnet", "medium"),
+            "assessor": ("gpt-6.2-sol", "high", "sonnet", "high")}
+    for name, expected in want.items():
+        r = role(name)
+        assert (r["codex_model"], r["codex_effort"], r["claude_model"], r["claude_effort"]) == expected, name

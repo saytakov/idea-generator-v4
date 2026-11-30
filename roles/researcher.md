@@ -2,6 +2,10 @@
 name: researcher
 description: Исследователь генератора идей. Получает 3–4 места «орган — трек», ищет в интернете проверяемые сигналы и рыночные кейсы и пишет черновики идей по формату карточки. Ничего не записывает в таблицы.
 no_shell: true
+codex_model: gpt-6.2-sol
+codex_effort: medium
+claude_model: sonnet
+claude_effort: medium
 claude_disallowed:
   - mcp__sheets__*
 ---

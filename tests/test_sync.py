@@ -98,3 +98,24 @@ def test_check_ignores_crlf_in_generated(tmp_repo):
         p = tmp_repo / rel
         p.write_bytes(p.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
     assert check(tmp_repo) == []
+
+
+def test_role_models_go_to_both_agents(tmp_repo):
+    role = tmp_repo / "roles/demo.md"
+    role.write_text(role.read_text(encoding="utf-8").replace(
+        "no_shell: true",
+        "no_shell: true\ncodex_model: gpt-x\ncodex_effort: high\nclaude_model: sonnet\nclaude_effort: medium"),
+        encoding="utf-8")
+    sync(tmp_repo)
+    d = tomllib.loads((tmp_repo / ".codex/agents/demo.toml").read_text(encoding="utf-8"))
+    assert d["model"] == "gpt-x" and d["model_reasoning_effort"] == "high"
+    assert d["features"]["shell_tool"] is False
+    fm = frontmatter(tmp_repo / ".claude/agents/demo.md")
+    assert fm["model"] == "sonnet" and fm["effort"] == "medium"
+
+
+def test_role_without_models_inherits(tmp_repo):
+    sync(tmp_repo)
+    d = tomllib.loads((tmp_repo / ".codex/agents/demo.toml").read_text(encoding="utf-8"))
+    fm = frontmatter(tmp_repo / ".claude/agents/demo.md")
+    assert "model" not in d and "model" not in fm and "effort" not in fm

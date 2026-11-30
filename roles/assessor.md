@@ -2,6 +2,10 @@
 name: assessor
 description: Оценщик генератора идей. Проверяет поиском в интернете, не реализовано ли решение уже в Москве или на рынке, и ставит каждой идее оценку «сильная», «средняя» или «слабая» с причиной. Ничего не записывает.
 no_shell: true
+codex_model: gpt-6.2-sol
+codex_effort: high
+claude_model: sonnet
+claude_effort: high
 claude_disallowed:
   - mcp__sheets__*
 ---
