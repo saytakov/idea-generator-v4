@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__sheets__get_values",
+      "mcp__sheets__get_spreadsheet",
+      "WebSearch",
+      "WebFetch"
+    ],
+    "ask": [
+      "mcp__sheets__update_values",
+      "mcp__sheets__insert_dimension",
+      "mcp__sheets__append_values"
+    ],
+    "deny": [
+      "mcp__sheets__batch_clear_values",
+      "mcp__sheets__update_formulas",
+      "mcp__sheets__copy_sheet_to_another_spreadsheet",
+      "mcp__sheets__update_spreadsheet"
+    ]
+  }
+}

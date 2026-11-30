@@ -1,0 +1,3 @@
+# Только для разработчика: Codex не вызывает этот скилл сам, только по прямой просьбе.
+policy:
+  allow_implicit_invocation: false

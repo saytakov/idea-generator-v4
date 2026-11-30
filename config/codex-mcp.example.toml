@@ -1,0 +1,32 @@
+# Блок для файла %USERPROFILE%\.codex\config.toml — подключение Codex к Google-таблицам.
+# Скопируй его в конец того файла и впиши client_id и client_secret своего клиента Google
+# (как его создать — docs/google-setup.md). Секрет хранится в этом файле открытым текстом:
+# в репозиторий его не клади.
+#
+# Агенту доступны только пять инструментов. Чтение — без вопросов, запись — только после
+# подтверждения в окне Codex. Очистка, формулы, копирование листов и пакетные изменения выключены.
+
+[mcp_servers.sheets]
+url = "https://sheetsmcp.googleapis.com/mcp/v1"
+scopes = ["https://www.googleapis.com/auth/spreadsheets"]
+enabled_tools = ["get_spreadsheet", "get_values", "insert_dimension", "update_values", "append_values"]
+default_tools_approval_mode = "prompt"
+
+[mcp_servers.sheets.oauth]
+client_id = "<client_id из Google Cloud>"
+client_secret = "<секрет клиента из Google Cloud>"
+
+[mcp_servers.sheets.tools.get_values]
+approval_mode = "auto"
+
+[mcp_servers.sheets.tools.get_spreadsheet]
+approval_mode = "auto"
+
+[mcp_servers.sheets.tools.insert_dimension]
+approval_mode = "prompt"
+
+[mcp_servers.sheets.tools.update_values]
+approval_mode = "prompt"
+
+[mcp_servers.sheets.tools.append_values]
+approval_mode = "prompt"

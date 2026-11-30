@@ -1,0 +1,314 @@
+# Органы власти для идей. Сделано tools/build_organs.py из «ОИВ-Продукты» и профилей v1.
+# functions: null — функций из положения нет, исследователь ищет их сам.
+- code: ДЕПФИН
+  name: Департамент финансов города Москвы
+  product: Облако
+  partial: false
+  aliases:
+  - Депфин
+  - Департамент финансов
+  functions: data/organs/ДЕПФИН.md
+- code: АППАРАТ
+  name: Аппарат Мэра и Правительства Москвы
+  product: null
+  partial: false
+  aliases:
+  - Аппарат Мэра
+  functions: null
+- code: GLAVKONTROL
+  name: Главное контрольное управление города Москвы
+  product: null
+  partial: false
+  aliases:
+  - Главконтроль
+  functions: data/organs/GLAVKONTROL.md
+- code: STROINADZOR
+  name: Комитет государственного строительного надзора города Москвы
+  product: Градостроительство
+  partial: false
+  aliases:
+  - Мосгосстройнадзор
+  - Стройнадзор
+  functions: data/organs/STROINADZOR.md
+- code: ГГИ
+  name: Государственная инспекция по контролю за использованием объектов недвижимости
+    города Москвы
+  product: Контрольно-надзорная деятельность
+  partial: false
+  aliases:
+  - ГИН
+  - Госинспекция по недвижимости
+  functions: data/organs/ГГИ.md
+- code: ДПИООС
+  name: Департамент природопользования и охраны окружающей среды города Москвы
+  product: Комплекс городского хозяйства
+  partial: true
+  aliases:
+  - ДПиООС
+  - Депприроды
+  - ДИПИОС
+  functions: data/organs/ДПИООС.md
+- code: ОАТИ
+  name: Объединение административно-технических инспекций города Москвы
+  product: Контрольно-надзорная деятельность
+  partial: false
+  aliases:
+  - ОАТИ
+  functions: data/organs/ОАТИ.md
+- code: ДИТ
+  name: Департамент информационных технологий города Москвы
+  product: null
+  partial: false
+  aliases: []
+  functions: data/organs/ДИТ.md
+- code: ДТОИВ
+  name: Департамент территориальных органов исполнительной власти города Москвы
+  product: Культура и туризм
+  partial: true
+  aliases: []
+  functions: data/organs/ДТОИВ.md
+- code: КОС
+  name: Комитет общественных связей и молодежной политики города Москвы
+  product: Портал Москвы
+  partial: false
+  aliases:
+  - Комитет общественных связей
+  functions: data/organs/КОС.md
+- code: ДТУ
+  name: Департамент торговли и услуг города Москвы
+  product: null
+  partial: false
+  aliases:
+  - ДТиУ
+  functions: data/organs/ДТУ.md
+- code: ДКН
+  name: Департамент культурного наследия города Москвы
+  product: Культура и туризм
+  partial: false
+  aliases:
+  - Мосгорнаследие
+  functions: null
+- code: ДЕПКУЛЬТ
+  name: Департамент культуры города Москвы
+  product: Культура и туризм
+  partial: false
+  aliases:
+  - Депкульт
+  - ДКгМ
+  - Департамент культуры
+  functions: data/organs/ДЕПКУЛЬТ.md
+- code: ДПИР
+  name: Департамент предпринимательства и инновационного развития города Москвы
+  product: null
+  partial: false
+  aliases:
+  - ДПиИР
+  functions: data/organs/ДПИР.md
+- code: ТУРИЗМ
+  name: Комитет по туризму города Москвы
+  product: null
+  partial: false
+  aliases:
+  - Комтуризм
+  - Мостуризм
+  functions: data/organs/ТУРИЗМ.md
+- code: ДЖКХ
+  name: Департамент жилищно-коммунального хозяйства города Москвы
+  product: Комплекс городского хозяйства
+  partial: false
+  aliases:
+  - ЖКХ
+  - Департамент ЖКХ
+  functions: data/organs/ДЖКХ.md
+- code: ДКР
+  name: Департамент капитального ремонта города Москвы
+  product: Комплекс городского хозяйства
+  partial: false
+  aliases: []
+  functions: data/organs/ДКР.md
+- code: ГОЧСИПБ
+  name: Департамент по делам гражданской обороны, чрезвычайным ситуациям и пожарной
+    безопасности города Москвы
+  product: Мосгортелеком
+  partial: false
+  aliases:
+  - ДГОЧСиПБ
+  - ГОЧСиПБ
+  functions: data/organs/ГОЧСИПБ.md
+- code: МЖИ
+  name: Государственная жилищная инспекция города Москвы
+  product: Контрольно-надзорная деятельность
+  partial: false
+  aliases:
+  - Мосжилинспекция
+  - ГЖИ
+  functions: data/organs/МЖИ.md
+- code: MOSKOMSPORT
+  name: Департамент спорта города Москвы
+  product: Госуслуги Москвы
+  partial: false
+  aliases:
+  - Москомспорт
+  - Департамент спорта
+  functions: data/organs/MOSKOMSPORT.md
+- code: ДСМИР
+  name: Департамент средств массовой информации и рекламы города Москвы
+  product: null
+  partial: false
+  aliases: []
+  functions: data/organs/ДСМИР.md
+- code: ДНПИМС
+  name: Департамент национальной политики и межрегиональных связей города Москвы
+  product: null
+  partial: false
+  aliases:
+  - ДНПиМС
+  functions: data/organs/ДНПИМС.md
+- code: ДРБЕЗ
+  name: Департамент региональной безопасности и противодействия коррупции города Москвы
+  product: null
+  partial: false
+  aliases: []
+  functions: data/organs/ДРБЕЗ.md
+- code: ДОДМС
+  name: Департамент по обеспечению деятельности мировых судей города Москвы
+  product: null
+  partial: false
+  aliases: []
+  functions: data/organs/ДОДМС.md
+- code: ДВМС
+  name: Департамент внешнеэкономических и международных связей города Москвы
+  product: null
+  partial: false
+  aliases: []
+  functions: data/organs/ДВМС.md
+- code: ДЕПТРАНС
+  name: Департамент транспорта и развития дорожно-транспортной инфраструктуры города
+    Москвы
+  product: null
+  partial: false
+  aliases:
+  - ДепТранс
+  - Дептранс
+  - Департамент транспорта
+  functions: data/organs/ДЕПТРАНС.md
+- code: ДИПП
+  name: Департамент инвестиционной и промышленной политики города Москвы
+  product: null
+  partial: false
+  aliases: []
+  functions: data/organs/ДИПП.md
+- code: МАДИ
+  name: Московская административная дорожная инспекция
+  product: null
+  partial: false
+  aliases: []
+  functions: data/organs/МАДИ.md
+- code: ДЗМ
+  name: Департамент здравоохранения города Москвы
+  product: ЕМИАС
+  partial: false
+  aliases:
+  - ДепЗдрав
+  - Депздрав
+  - Департамент здравоохранения
+  functions: data/organs/ДЗМ.md
+- code: ДОНМ
+  name: Департамент образования и науки города Москвы
+  product: МЭШ
+  partial: false
+  aliases:
+  - Депобр
+  - Департамент образования
+  functions: data/organs/ДОНМ.md
+- code: ДСЗН
+  name: Департамент труда и социальной защиты населения города Москвы
+  product: Соцблок
+  partial: false
+  aliases:
+  - ДТСЗН
+  - Соцзащита
+  functions: data/organs/ДСЗН.md
+- code: MOSKOMVET
+  name: Комитет ветеринарии города Москвы
+  product: Госуслуги Москвы
+  partial: false
+  aliases:
+  - Комитет ветеринарии
+  - Мосветкомитет
+  functions: data/organs/MOSKOMVET.md
+- code: ЗАГС
+  name: Управление записи актов гражданского состояния города Москвы
+  product: null
+  partial: false
+  aliases:
+  - Управление ЗАГС
+  functions: data/organs/ЗАГС.md
+- code: МОСАРХИВ
+  name: Главное архивное управление города Москвы
+  product: null
+  partial: false
+  aliases:
+  - Главархив
+  functions: data/organs/МОСАРХИВ.md
+- code: МОСГИК
+  name: Государственная инспекция города Москвы по качеству сельскохозяйственной продукции,
+    сырья и продовольствия
+  product: null
+  partial: false
+  aliases: []
+  functions: data/organs/МОСГИК.md
+- code: КГУ
+  name: Комитет государственных услуг города Москвы
+  product: Госуслуги Москвы
+  partial: false
+  aliases: []
+  functions: data/organs/КГУ.md
+- code: ДЭПР
+  name: Департамент экономической политики и развития города Москвы
+  product: Облако
+  partial: true
+  aliases:
+  - ДЭПиР
+  functions: data/organs/ДЭПР.md
+- code: TENDER
+  name: Департамент города Москвы по конкурентной политике
+  product: null
+  partial: false
+  aliases:
+  - Тендерный комитет
+  functions: data/organs/TENDER.md
+- code: ДГП
+  name: Департамент градостроительной политики города Москвы
+  product: Градостроительство
+  partial: false
+  aliases: []
+  functions: data/organs/ДГП.md
+- code: ДГС
+  name: Департамент гражданского строительства города Москвы
+  product: Градостроительство
+  partial: false
+  aliases: []
+  functions: data/organs/ДГС.md
+- code: DSTI
+  name: Департамент строительства транспортной и инженерной инфраструктуры города
+    Москвы
+  product: Градостроительство
+  partial: false
+  aliases:
+  - ДСТИИ
+  functions: data/organs/DSTI.md
+- code: ДГИ
+  name: Департамент городского имущества города Москвы
+  product: null
+  partial: false
+  aliases: []
+  functions: data/organs/ДГИ.md
+- code: МКЭ
+  name: Комитет города Москвы по ценовой политике в строительстве и государственной
+    экспертизе проектов
+  product: Градостроительство
+  partial: false
+  aliases:
+  - Москомэкспертиза
+  functions: data/organs/МКЭ.md

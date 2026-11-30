@@ -1,0 +1,5 @@
+# Все текстовые файлы — с переводом строки LF, иначе копии скиллов на Windows расходятся с источником.
+* text=auto eol=lf
+# Пакетные файлы Windows — только с CRLF.
+*.cmd text eol=crlf
+*.xlsx binary
