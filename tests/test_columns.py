@@ -7,7 +7,7 @@ REFS = REPO / ".agents/skills/generate-ideas/references"
 CARD = REFS / "card.md"
 SERVICE_COLUMNS = ["Найдено (МСК)", "Номер идеи агента", "Трек", "Оценка агента", "Почему",
                    "Бюджет и НМЦК", "Похожие контракты", "Срок", "Поставщики", "Режим",
-                   "Кто запустил", "Решение креатора", "Причина решения"]
+                   "Кто запустил", "Решение креатора", "Причина решения", "Направление"]
 
 
 def schema() -> dict:
@@ -41,7 +41,8 @@ def test_drafts_service_columns():
 
 
 def test_registry_columns():
-    assert registry_columns() == ["Номер идеи агента", "Найдено (МСК)", "Орган", "Трек", "Название", "Суть", "Похожие идеи"]
+    assert registry_columns() == ["Номер идеи агента", "Найдено (МСК)", "Орган", "Трек", "Название", "Суть", "Похожие идеи",
+                                  "Направление"]
 
 
 def test_card_uses_list_values():
@@ -58,3 +59,16 @@ def test_card_covers_every_drafts_column():
 def test_contractor_limit():
     c = (REPO / "config/contractor.md").read_text(encoding="utf-8")
     assert "20 000 000 ₽" in c and "ориентировочно, не НМЦК по 44-ФЗ" in c and "без опоры на контракты" in c
+
+
+def test_column_ranges():
+    text = (REFS / "columns.md").read_text(encoding="utf-8")
+    assert "`A:AP` — 42 значения" in text and "`A:H` — 8 значений" in text
+    assert drafts_columns()[-1] == "Направление" and len(drafts_columns()) == 42
+
+
+def test_card_direction_and_live_example():
+    c = CARD.read_text(encoding="utf-8")
+    assert "`config/directions.md`" in c
+    analog = next(line for line in c.splitlines() if line.startswith("| **Аналог** |"))
+    assert "живой пример" in analog and "ссылка" in analog

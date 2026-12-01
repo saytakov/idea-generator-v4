@@ -42,6 +42,16 @@ def test_family_answer_is_not_a_number(tmp_path):
     assert score(key, ans).found_blocking == 0
 
 
+def test_index_numbers_are_understood(tmp_path):
+    # проверяющий берёт номера из указателя: «Б-264» — «База идей», «С-12» — «Старая база идей»
+    key, ans = write(tmp_path, KEY, {
+        "Ч1": [{"number": "Б-264", "class": "повтор", "why": ""}],
+        "Ч2": [{"number": "С-90", "class": "повтор", "why": ""}],
+    })
+    s = score(key, ans)
+    assert (s.found_blocking, s.found_any) == (1, 1)
+
+
 def test_prepare_removes_draft_rows(tmp_path, xlsx):
     p = tmp_path / "pairs.json"
     p.write_text(json.dumps({str(k): v for k, v in pairs(load(xlsx)).items()}), encoding="utf-8")
