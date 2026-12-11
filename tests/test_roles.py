@@ -25,10 +25,11 @@ def test_all_roles_keep_shell():
     assert all(role(r)["no_shell"] is False for r in ALL)
 
 
-def test_roles_have_no_sheets_in_claude():
+def test_roles_cannot_run_tables_tool_in_claude():
     # таблицы читает только главный агент; подагенты работают с указателем и заданием
     for r in ALL:
-        assert role(r)["claude_disallowed"] == ["mcp__sheets__*"], r
+        assert role(r)["claude_disallowed"] == ["Bash(python tools/tables.py *)"], r
+        assert "Не запускай `tools/tables.py`" in (ROLES / f"{r}.md").read_text(encoding="utf-8"), r
 
 
 def test_checker_classes():

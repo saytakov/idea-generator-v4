@@ -1,6 +1,7 @@
 # Настройки проекта для Codex. Действуют, только если проект отмечен доверенным.
-# Подключение к Google-таблицам — в личном %USERPROFILE%\.codex\config.toml
-# (образец: config/codex-mcp.example.toml), потому что там секрет клиента.
+# К таблицам агент обращается командами tools/tables.py через шлюз (docs/gateway-setup.md);
+# подтверждение записи — правила .codex/rules/tables.rules. Адрес шлюза и личный ключ —
+# в config/tables.local.yaml, не в git.
 
 # Модель основного агента. Средний уровень рассуждений: прогон дешевле, чем на xhigh.
 model = "gpt-6.2-sol"

@@ -5,7 +5,6 @@ __pycache__/
 config/tables.local.yaml
 eval/data/
 eval/runs/
-# Отчёты прогонов остаются на ноутбуке.
-reports/
+# Отчёты прогонов (reports/) лежат в git как примеры.
 # Папки прогонов (указатель, эскизы) остаются на ноутбуке.
 runs/

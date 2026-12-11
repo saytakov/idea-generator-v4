@@ -1,54 +1,21 @@
 import json
+import re
 import tomllib
 
 import yaml
 
 from conftest import REPO
 
-WRITE_TOOLS = {"mcp__sheets__update_values", "mcp__sheets__insert_dimension", "mcp__sheets__append_values"}
+READ_COMMANDS = {"ping", "check", "export", "rows"}
+WRITE_COMMANDS = {"fix-headers", "write-drafts", "append-registry"}
 
 
 def read(rel: str) -> str:
     return (REPO / rel).read_text(encoding="utf-8")
 
 
-def test_codex_template_tools():
-    d = tomllib.loads(read("config/codex-mcp.example.toml"))["mcp_servers"]["sheets"]
-    assert d["url"] == "https://sheetsmcp.googleapis.com/mcp/v1"
-    assert d["enabled_tools"] == ["get_spreadsheet", "get_values", "insert_dimension", "update_values", "append_values"]
-    assert d["default_tools_approval_mode"] == "prompt"
-    assert {t for t, v in d["tools"].items() if v["approval_mode"] == "auto"} == {"get_values", "get_spreadsheet"}
-    assert d["scopes"] == ["https://www.googleapis.com/auth/spreadsheets"]
-
-
-def test_codex_template_has_no_real_secret():
-    oauth = tomllib.loads(read("config/codex-mcp.example.toml"))["mcp_servers"]["sheets"]["oauth"]
-    assert oauth["client_id"].startswith("<") and oauth["client_secret"].startswith("<")
-
-
-def test_claude_permissions():
-    p = json.loads(read(".claude/settings.json"))["permissions"]
-    assert {"mcp__sheets__get_values", "mcp__sheets__get_spreadsheet"} <= set(p["allow"])
-    assert WRITE_TOOLS <= set(p["ask"])
-    assert {"mcp__sheets__batch_clear_values", "mcp__sheets__update_formulas",
-            "mcp__sheets__copy_sheet_to_another_spreadsheet"} <= set(p["deny"])
-
-
-def test_tables_example_keys():
-    t = yaml.safe_load(read("config/tables.example.yaml"))
-    assert set(t) == {"main", "main_sheets", "drafts", "drafts_sheet", "registry", "registry_sheet", "author"}
-    assert t["main_sheets"] == ["База идей", "Старая база идей"]
-    assert t["drafts_sheet"] == "Черновики" and t["registry_sheet"] == "Реестр"
-
-
 def test_tables_local_ignored():
     assert "config/tables.local.yaml" in read(".gitignore").splitlines()
-
-
-def test_setup_doc_names_both_apis():
-    doc = read("docs/google-setup.md")
-    assert "sheets.googleapis.com" in doc and "sheetsmcp.googleapis.com" in doc
-    assert "Приложение для компьютера" in doc
 
 
 def test_gitattributes_fix_line_endings():
@@ -57,6 +24,60 @@ def test_gitattributes_fix_line_endings():
     assert "*.cmd text eol=crlf" in lines
 
 
-def test_tables_example_has_placeholders():
+def tool_commands(rules: list) -> set:
+    out = set()
+    for entry in rules:
+        m = re.fullmatch(r"Bash\(python tools/tables\.py ([a-z-]+)(?: \*)?\)", entry)
+        if m:
+            out.add(m.group(1))
+    return out
+
+
+def test_claude_permissions_cover_every_command():
+    from tools import tables
+    p = json.loads(read(".claude/settings.json"))["permissions"]
+    all_commands = set(tables.build_parser()._subparsers._group_actions[0].choices)
+    assert tool_commands(p["allow"]) == READ_COMMANDS
+    assert tool_commands(p["ask"]) == WRITE_COMMANDS
+    assert READ_COMMANDS | WRITE_COMMANDS == all_commands
+    assert not any("mcp__sheets" in x for x in p["allow"] + p["ask"] + p["deny"])
+
+
+def test_codex_rules_match_commands():
+    text = read(".codex/rules/tables.rules")
+    blocks = re.findall(r"prefix_rule\((.*?)\n\)", text, re.S)
+    assert len(blocks) == 2
+    found = {}
+    for b in blocks:
+        decision = re.search(r'decision = "(\w+)"', b).group(1)
+        names = set(re.findall(r'"([a-z-]+)"', re.search(r"\[\"python\", \"tools/tables.py\", \[(.*?)\]\]", b).group(1)))
+        found[decision] = names
+    assert found == {"allow": READ_COMMANDS, "prompt": WRITE_COMMANDS}
+
+
+def test_tables_example_keys():
     t = yaml.safe_load(read("config/tables.example.yaml"))
-    assert all(str(t[k]).startswith("<") for k in ("main", "drafts", "registry"))
+    assert set(t) == {"gateway_url", "key"}
+    assert all(str(v).startswith("<") for v in t.values())
+
+
+def test_no_google_cloud_leftovers():
+    assert not (REPO / "config/codex-mcp.example.toml").exists()
+    assert not (REPO / "docs/google-setup.md").exists()
+    for f in ("README.md", "AGENTS.md", "docs/креатору.md", "docs/gateway-setup.md"):
+        t = read(f)
+        assert "sheetsmcp" not in t and "client_secret" not in t, f
+
+
+def test_gateway_code_present_and_main_is_never_written():
+    code = read("gateway/Code.gs")
+    # писать можно только в «Черновики», «Реестр» и «Журнал»
+    assert "WRITABLE_HEADERS = [SHEET_DRAFTS, SHEET_REGISTRY]" in code
+    assert "READABLE = [SHEET_BASE, SHEET_OLD, SHEET_REGISTRY]" in code
+    assert "actionWrite(req, who, SHEET_DRAFTS, 'top')" in code and "actionWrite(req, who, SHEET_REGISTRY, 'end')" in code
+
+
+def test_agent_cannot_read_or_edit_key_file():
+    deny = json.loads(read(".claude/settings.json"))["permissions"]["deny"]
+    for tool in ("Read", "Edit", "Write"):
+        assert f"{tool}(./config/tables.local.yaml)" in deny

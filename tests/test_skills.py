@@ -54,8 +54,9 @@ def test_skill_mentions_main_read_only():
 
 def test_skill_asks_before_write():
     t = read(GEN / "SKILL.md")
-    assert "insert_dimension" in t and "update_values" in t and "append_values" in t
+    assert "python tools/tables.py write-drafts" in t and "python tools/tables.py append-registry" in t
     assert "не записаны" in t
+    assert "Сейчас попрошу разрешение записать" in t
 
 
 def test_settings_values():
@@ -110,7 +111,8 @@ def test_skill_steps_in_order():
 
 def test_skill_ranges_and_index():
     t = read(GEN / "SKILL.md")
-    for phrase in ["'Черновики'!A1:AP1", "'Реестр'!A1:H1", "'Черновики'!A2:AP", "'Реестр'!A2:H", "указатель", "`runs/"]:
+    for phrase in ["python tools/tables.py check", "python tools/tables.py export runs/", "base.tsv", "old.tsv", "registry.tsv",
+                   "указатель", "`runs/", "drafts.json", "registry.json", "42 значения", "8"]:
         assert phrase in t, phrase
     assert "A:AO" not in t and "A1:G1" not in t
 
@@ -146,33 +148,37 @@ def test_named_organ_rules():
     assert "спроси креатора" in read(GEN / "SKILL.md")
 
 
-def test_skill_checks_old_base_header_and_read_errors():
+def test_skill_runs_check_and_reports_errors():
     t = read(GEN / "SKILL.md")
-    assert "'Старая база идей'!A1:V1" in t
-    assert "вернуло ошибку" in t
+    assert "Всё готово." in t and "перескажи" in t
+    c = read(SKILLS / "check-setup/SKILL.md")
+    assert "столбец E — «Название»" in c and "Ключ не подошёл" in c
 
 
-def test_race_is_reported_honestly():
+def test_failed_write_is_reported_honestly():
     t = read(GEN / "SKILL.md")
-    assert "не сохранены в «Черновиках»" in t
-    assert "перечитай реестр" in t
+    assert "Идеи не сохранены в «Черновиках»" in t
+    assert "повтор того же файла дубль не создаёт" in t
+    assert "Перечитай реестр" in t
 
 
-def test_check_setup_adds_missing_columns_before_header():
+def test_check_setup_writes_headers_through_fix_command():
     t = read(SKILLS / "check-setup/SKILL.md")
-    assert "columnCount" in t and "42" in t and "'Черновики'!A1:AP1" in t and "'Реестр'!A1:H1" in t
-    assert t.index("insert_dimension") < t.index("update_values")
+    assert "python tools/tables.py check" in t and "python tools/tables.py fix-headers" in t
+    assert "42 столбца" in t and "8" in t
+    assert t.index("python tools/tables.py check") < t.index("python tools/tables.py fix-headers")
 
 
-def test_check_setup_appends_missing_header_tail():
+def test_check_setup_appends_only_missing_columns():
     t = read(SKILLS / "check-setup/SKILL.md")
-    assert "не хватает только последних столбцов" in t
-    assert "допиши только их" in t
+    assert "дописывает только недостающие столбцы" in t
+    assert "Остальные ячейки шапки и строки с идеями она не трогает" in t
 
 
-def test_setup_doc_warns_about_shared_main_table():
-    t = read(REPO / "docs/google-setup.md")
-    assert "подтверждения" in t and "своя копия" in t
+def test_setup_doc_protects_main_table_by_rights():
+    t = read(REPO / "docs/gateway-setup.md")
+    assert "«Читатель»" in t and "Viewer" in t and "Google не даст" in t
+    assert "KEYS" in t and "MAIN_ID" in t and "DRAFTS_ID" in t and "«Все»" in t
 
 
 def test_codex_project_main_model():
@@ -183,7 +189,7 @@ def test_codex_project_main_model():
 def test_report_step_before_table_write():
     t = read(GEN / "SKILL.md")
     assert "references/report.md" in t
-    assert t.index("Отчёт в файл") < t.index("`insert_dimension`")
+    assert t.index("Отчёт в файл") < t.index("python tools/tables.py write-drafts runs/")
     assert "ещё не записаны" in t
 
 
@@ -194,8 +200,11 @@ def test_report_template_sections():
         assert phrase in t, phrase
 
 
-def test_reports_ignored_by_git():
-    assert "reports/" in read(REPO / ".gitignore").splitlines()
+def test_reports_are_kept_in_git():
+    # отчёты прогонов лежат в репозитории как пример для показа
+    lines = [l.strip().rstrip("/") for l in read(REPO / ".gitignore").splitlines()]
+    assert "reports" not in lines
+    assert "runs" in lines
 
 
 def test_skill_passes_today_and_drops_undated():
@@ -206,8 +215,8 @@ def test_skill_passes_today_and_drops_undated():
 
 def test_index_rows_keep_positions():
     t = read(GEN / "SKILL.md")
-    assert "пустой элемент `[]`" in t and "Б-?" in t
-    assert "B–AB" in t
+    assert "номер строки листа" in t and "Б-?" in t
+    assert "пустые строки пропущены, но номера сохранены" in t
 
 
 def test_selection_handles_dead_ends():
@@ -225,3 +234,20 @@ def test_replacement_numbering():
 def test_contractor_search_count():
     t = read(REPO / "config/contractor.md")
     assert "поиском не считается" in t and "«не найдены»" in t and "не нашлись" not in t
+
+
+def test_commands_in_docs_exist():
+    import re as _re
+    from tools import tables
+    commands = set(tables.build_parser()._subparsers._group_actions[0].choices)
+    files = [*SKILLS.rglob("*.md"), REPO / "AGENTS.md", REPO / "README.md", REPO / "docs/gateway-setup.md",
+             REPO / "docs/креатору.md", *(REPO / "roles").glob("*.md")]
+    for f in files:
+        for cmd in _re.findall(r"tools/tables\.py ([a-z][a-z-]*)", read(f)):
+            assert cmd in commands, f"{f.name}: нет команды {cmd}"
+
+
+def test_no_mcp_sheets_left():
+    for f in [*SKILLS.rglob("*.md"), *(REPO / "roles").glob("*.md"), REPO / "AGENTS.md", REPO / ".claude/settings.json"]:
+        t = read(f)
+        assert "mcp__sheets" not in t and "get_values" not in t and "insert_dimension" not in t, f.name
